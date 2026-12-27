@@ -3,10 +3,8 @@
 pipeline {
     agent any
 
-    tools {
-        maven 'maven-3.9'
-        jdk 'jdk-11'
-    }
+    // 构建工具使用 Jenkins 节点上已配置的 Maven 3.9 与 JDK 11
+    // （Manage Jenkins → Tools 中可改成自动安装的 maven-3.9 / jdk-11）
 
     environment {
         MAVEN_OPTS = '-Xmx1024m'
@@ -16,7 +14,6 @@ pipeline {
         stage('Checkout') {
             steps {
                 git branch: 'main',
-                    credentialsId: 'github-teedy',
                     url: 'https://github.com/A-topos/Teedy.git'
             }
         }
